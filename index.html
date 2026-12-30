@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canlı HTML, CSS ve JavaScript Örnekleri | Web1</title>
+<meta name="description" content="CSS Grid ile esnek kartlar yerleştir, HTML ile açılır yanıt hazırla ve JavaScript ile liste filtrele. Örnekleri tarayıcıda dene ve kodlarını kopyala.">
+<link rel="canonical" href="https://web1comtr.github.io/">
+<meta name="theme-color" content="#074c3c">
+<meta property="og:title" content="Web geliştirme örnekleri · Web1">
+<meta property="og:description" content="HTML, CSS ve JavaScript örneklerini canlı önizlemede dene.">
+<meta property="og:url" content="https://web1comtr.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:image" content="https://github.com/web1comtr.png?size=460">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#0c3029;--green:#007558;--edge:#d6e6e0;--muted:#47675f;--paper:#f7faf8}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
+button,input{font:inherit}button{cursor:pointer;color:inherit;border:0;background:none}
+:focus-visible{outline:3px solid #3694fa;outline-offset:3px}
+.wrap{width:min(1120px,92%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--edge)}
+nav,.row,.bar,.actions,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}
+nav{height:74px;font-size:14px;font-weight:600}
+.logo{font-size:28px;font-weight:900;letter-spacing:-2px;font-style:italic;color:#006749;line-height:1}
+.logo span{color:#488500}
+.logo:hover{text-decoration:none}
+.actions{gap:24px}
+.ext:after{content:" ↗";color:var(--green)}
+.top{padding:48px 0 26px}
+.kicker{display:flex;gap:8px;align-items:center;color:var(--green);font-size:12px;font-weight:700;letter-spacing:1.6px}
+.kicker:before{content:"</>";background:#daf2e7;letter-spacing:-1px;padding:4px 7px;border-radius:7px;font:bold 14px monospace}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(34px,4.5vw,56px);line-height:1.13;letter-spacing:-.055em;margin:13px 0}
+h1 span{color:var(--green)}
+p{color:var(--muted)}
+.switch{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.switch button{display:flex;align-items:center;gap:9px;padding:10px 16px;min-height:44px;border:1px solid var(--edge);border-radius:11px;background:white;font-weight:600;font-size:14px}
+.switch button:before{content:"";width:9px;height:9px;border-radius:3px;background:var(--color)}
+.switch button:hover{border-color:var(--green)}
+.switch button[aria-pressed=true]{background:#064d3e;color:white;border-color:#064d3e}
+.card{border:1px solid var(--edge);border-radius:21px;background:white;overflow:hidden;box-shadow:0 12px 36px #07433408}
+.lesson{padding:24px 28px}
+h2{font-size:23px;letter-spacing:-.7px;line-height:1.3}
+.lesson p{font-size:15px;margin-top:6px;max-width:90ch}
+.lab{display:grid;grid-template-columns:44% 56%;border-block:1px solid var(--edge)}
+.source,.preview{min-width:0}
+.source{background:#102c2b;color:#d3ede5}
+.bar{padding:0 20px;height:54px;border-bottom:1px solid #ffffff24;font-size:13px;font-weight:600}
+.copy{border-radius:8px;border:1px solid #ffffff3d;color:#fff;display:flex;align-items:center;gap:7px;padding:6px 10px;min-height:35px}
+.copy:hover{background:#ffffff19}
+pre{margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 Consolas,monospace;tab-size:2;max-height:370px;overflow:auto}
+code{font-family:inherit}
+.source .bar>span{color:#9fe9ca;font-family:Consolas,monospace}
+.preview{background:radial-gradient(#c7dcd4 .8px,transparent 1px) 0 0/16px 16px,#edf6f1;display:flex;flex-direction:column}
+.preview .bar{background:#f8fcfa;border-color:var(--edge)}
+.live:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#008662;box-shadow:0 0 0 4px #dbf4e8;margin-right:10px}
+.demo{padding:22px;min-height:242px;display:grid;place-items:center;flex:1}
+#surface{width:100%;max-width:100%;min-width:0}
+.tiles{padding:10px;border:1px solid #c7dfd5;background:white;border-radius:14px;box-shadow:0 8px 22px #18392c0c}
+.tile{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:650;min-width:0}
+.tile svg{width:100%;height:98px;border-radius:8px}
+.tile span{padding-left:3px}
+.control{display:flex;align-items:center;justify-content:center;gap:15px;font-size:13px;font-weight:600;background:#fafffc;padding:14px 20px;border-top:1px solid var(--edge)}
+.control input{min-width:50px;flex:1;accent-color:var(--green);height:25px}
+.control output{min-width:43px;text-align:right;font-variant-numeric:tabular-nums}
+.notes{padding:18px 28px;flex-wrap:wrap;font-size:14px}
+.notes p{flex:1 1 380px}
+.cta{padding:11px 18px;border-radius:11px;background:var(--green);color:#fff;font-weight:600}
+.cta:hover{background:#005b45;text-decoration:none}
+.pane{background:white;padding:20px;border-radius:14px;border:1px solid var(--edge);overflow-wrap:anywhere}
+.pane summary{cursor:pointer;font-weight:600;padding-block:8px}.pane p{margin-top:10px}
+.pane input{width:100%;padding:10px 12px;border:1px solid #accbc0;border-radius:8px}
+.pane ul{padding:0;margin:8px 0 0;list-style:none}
+.pane li{border-bottom:1px solid var(--edge);padding:6px 0}
+[hidden]{display:none!important}
+.resources{padding:36px 0}
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.links a{padding:18px;border:1px solid var(--edge);background:white;border-radius:14px}
+.links a:hover{border-color:var(--green);text-decoration:none}
+.links b{display:block;margin-bottom:4px}
+.links b:after{float:right}
+.links p,footer{font-size:14px}
+footer{border-top:1px solid var(--edge);padding:23px 0 32px;color:var(--muted)}
+@media(max-width:800px){.lab,.links{grid-template-columns:1fr}.preview{grid-row:1}.top{padding:30px 0 22px}.lesson,.notes{padding:18px}.actions{gap:15px}.demo{padding:16px;min-height:198px}.tile svg{height:76px}.switch button{padding:9px 12px}.bar{padding:0 16px}}
+@media(max-width:520px){.wrap{width:93%}.switch{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.switch button{justify-content:center;padding:7px 3px;font-size:13px;gap:5px}.notes .cta{text-align:center;width:100%}nav{height:60px;font-size:13px}.actions{gap:12px}.demo{padding:12px}.control{padding:12px;gap:10px}h2{font-size:20px}pre{padding:16px;font-size:13px}.links{gap:8px}.logo{font-size:24px}.bar{height:49px}.actions .ext:after{content:""}}
+</style>
+<style id="gridStyle">.tiles {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit, minmax(min(100%, 90px), 1fr)
+  );
+  gap: 12px;
+}</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Ana menü"><a class="logo" href="https://web1.com.tr/" aria-label="Web1 Forum">WEB<span>1</span></a><div class="actions"><a href="#ornekler">Örnekler</a><a href="#araclar">Araçlar</a><a class="ext" href="https://github.com/web1comtr">GitHub</a></div></nav></header>
+<main class="wrap">
+<div class="top"><div class="kicker">WEB1 GELİŞTİRİCİ REHBERİ</div><h1>Web geliştirme <span>örnekleri</span></h1>
+<p>Bir örnek seç, sonucu tarayıcıda dene ve kodu kendi projene taşı.</p></div>
+<div class="switch" id="ornekler" role="group" aria-label="Örnek seçimi" hidden>
+<button style="--color:#70b5ff" aria-pressed="true">CSS Grid</button>
+<button style="--color:#ff9164" aria-pressed="false">HTML</button>
+<button style="--color:#f4c449" aria-pressed="false">JavaScript</button>
+</div>
+<article class="card">
+<div class="lesson" aria-live="polite"><h2 id="heading">Ekrana sığan kartlar</h2><p id="lead">Önizlemeyi daralt. Kartlar için yer azaldıkça tarayıcı sütun sayısını azaltır.</p></div>
+<div class="lab">
+<div class="source"><div class="bar"><span id="file">style.css</span><button class="copy" id="copy" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg><span id="status" aria-live="polite">Kopyala</span></button></div>
+<pre tabindex="0"><code id="src">.tiles {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit, minmax(min(100%, 90px), 1fr)
+  );
+  gap: 12px;
+}</code></pre></div>
+<div class="preview">
+<div class="bar"><span class="live">Canlı önizleme</span><button id="reset" hidden>↺ Sıfırla</button></div>
+<div class="demo">
+<div id="surface">
+<div class="tiles">
+<div class="tile"><svg viewBox="0 0 180 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="180" height="100" fill="#b4e7dc"/><circle cx="120" cy="30" r="17" fill="#fff9c5"/><path fill="#63b8a2" d="M0 66 52 17 100 67 135 45 180 69V100H0"/><path fill="#e7ffef" d="M37 31 52 17 72 38 54 32 48 36Z"/><path fill="#17836c" d="M0 51Q60 50 90 78T180 48V100H0"/><path fill="#075847" d="M0 90Q66 60 129 80T180 70V100H0"/></svg><span>Yayla</span></div>
+<div class="tile"><svg viewBox="0 0 180 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="180" height="100" fill="#ffdbad"/><circle cx="84" cy="48" r="26" fill="#ff8755"/><path fill="#eea278" d="M0 46 39 37 67 59 107 66 131 42 180 50V100H0"/><path fill="#ad5346" d="M0 41Q36 43 59 72L123 65 180 25V100H0"/><path fill="#ffd9a0" d="M0 70H180V100H0"/><path d="M60 76H104M72 83H114M55 92H98" stroke="#ed8b59" stroke-width="3"/><path fill="#733942" d="M0 57 52 81 63 100H0M180 50 141 77 116 100H180"/></svg><span>Kıyı</span></div>
+<div class="tile"><svg viewBox="0 0 180 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="180" height="100" fill="#343474"/><circle cx="60" cy="29" r="16" fill="#f9e7bc"/><circle cx="68" cy="23" r="15" fill="#343474"/><path stroke="#fff" d="M30 40h3m55-18h3m30 11h3m20-15h2M13 10h2"/><path fill="#7c7fc6" d="M0 75 43 51 75 71 120 32 180 70V100H0"/><path fill="#484b91" d="M0 42 106 88 180 47V100H0"/><path fill="#1b2358" d="M0 87 19 64 35 81 47 55 65 90 122 87 142 59 154 77 168 45 180 73V100H0"/></svg><span>Vadi</span></div>
+</div></div>
+<div id="htmlDemo" class="pane" hidden>
+<details>
+  <summary>CSS Grid ne zaman kullanılır?</summary>
+  <p>Kartları satır ve sütunlara hizalamak için Grid kullanabilirsin.</p>
+</details>
+</div>
+<div id="filterDemo" class="pane" hidden>
+<input id="ara" type="search" placeholder="Şehir ara" aria-label="Şehir ara">
+<ul>
+  <li>İstanbul</li>
+  <li>İzmir</li>
+  <li>Isparta</li>
+</ul>
+<p id="empty" role="status" hidden>Şehir bulunamadı.</p>
+</div>
+</div>
+<div class="control" id="control" hidden><label for="width">Alan genişliği</label><input type="range" id="width" min="35" max="100" value="100"><output for="width" id="amount">%100</output></div>
+</div></div>
+<div class="row notes"><p id="note">Kapsayıcıya <code>tiles</code> sınıfını ver. <code>auto-fit</code> boş sütunları kapatır, <code>1fr</code> kalan alanı kartlar arasında paylaştırır.</p><a class="cta" href="https://web1.com.tr/araclar/kod-studyosu">Kod editörünü aç ↗</a></div>
+</article>
+<section class="resources" id="araclar"><h2>İlgili Web1 araçları</h2>
+<div class="links">
+<a href="https://web1.com.tr/araclar/css-atolyesi"><b class="ext">CSS tasarım editörü</b><p>Grid ve Flexbox düzenlerini görsel olarak kur.</p></a>
+<a href="https://web1.com.tr/araclar/veri-donusumu"><b class="ext">Veri dönüştürücü</b><p>JSON, CSV, XML ve YAML arasında dönüşüm yap.</p></a>
+<a href="https://web1.com.tr/araclar/seo-studyosu"><b class="ext">HTML ve SEO analizi</b><p>Sayfa başlığını ve meta açıklamasını önizle.</p></a>
+</div></section>
+<footer><a class="ext" href="https://web1.com.tr/">Web1 Forum</a><a class="ext" href="https://web1.com.tr/araclar">Tüm araçlar</a></footer>
+</main>
+<script>
+const get = id => document.getElementById(id);
+const examples = [get('surface'), get('htmlDemo'), get('filterDemo')];
+const buttons = [...document.querySelectorAll('.switch button')];
+const lessons = [
+  [get('heading').textContent, get('lead').textContent, get('note').innerHTML, 'style.css', get('gridStyle').textContent],
+  ['Açılır yanıt kutusu', 'Önizlemedeki soruyu tıkla veya klavyeden seçip Enter tuşuna bas.', 'Yanıtı başlangıçta açık göstermek için <code>&lt;details open&gt;</code> kullan. Tarayıcı açma ve kapatma işlemini kendisi yönetir.', 'index.html', get('htmlDemo').innerHTML.trim()],
+  ['Türkçe karakterlerle arama', 'Arama kutusuna önce “i”, sonra “ı” yaz. İki harf farklı şehirleri eşleştirir.', 'Hem aranan metni hem listeyi Türkçe kurallarına göre küçük harfe çevir. Kopyalanan dosyayı UTF-8 olarak kaydet.', 'arama.html', get('filterDemo').innerHTML.trim() + '\n<script>\n(' + filterCities.toString() + ')();\n<\/script>']
+];
+function filterCities() {
+  const input = document.querySelector('#ara');
+  const items = [...document.querySelectorAll('#ara + ul li')];
+  const lower = s => s.toLocaleLowerCase('tr');
+  input.oninput = () => {
+    const q = lower(input.value.trim());
+    for (const item of items) {
+      item.hidden = !lower(item.textContent).includes(q);
+    }
+    document.querySelector('#empty').hidden =
+      items.some(item => !item.hidden);
+  };
+}
+filterCities();
+let current = 0, timer;
+function size() {
+  get('surface').style.width = get('width').value + '%';
+  get('amount').textContent = '%' + get('width').value;
+}
+function show(i) {
+  current = i;
+  buttons.forEach((b,j) => b.setAttribute('aria-pressed', i === j));
+  examples.forEach((e,j) => e.hidden = i !== j);
+  get('control').hidden = i !== 0;
+  const [title, lead, note, file, src] = lessons[i];
+  get('heading').textContent = title;
+  get('lead').textContent = lead;
+  get('note').innerHTML = note;
+  get('file').textContent = file;
+  get('src').textContent = src;
+  get('status').textContent = 'Kopyala';
+  get('src').parentElement.scrollTop = 0;
+}
+buttons.forEach((b,i) => b.onclick = () => show(i));
+get('width').oninput = size;
+get('reset').onclick = () => {
+  if (current === 0) {get('width').value = 100; size()}
+  if (current === 1) get('htmlDemo').querySelector('details').open = false;
+  if (current === 2) {get('ara').value = ''; get('ara').oninput()}
+};
+get('copy').onclick = async () => {
+  clearTimeout(timer);
+  try {
+    await navigator.clipboard.writeText(get('src').textContent);
+    get('status').textContent = 'Kopyalandı';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(get('src'));
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    get('status').textContent = 'Kod seçildi';
+  }
+  timer = setTimeout(() => get('status').textContent = 'Kopyala', 2500);
+};
+for(const id of ['ornekler','copy','reset']) get(id).hidden = false;
+show(0);
+</script>
+</body></html>
